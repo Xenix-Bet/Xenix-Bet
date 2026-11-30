@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="YOUR_UNIQUE_CODE_HERE" />
+    <meta property="og:image" content="https://oluwatosinadedokun654-hash.github.io/Xenixbet/og-image.jpg">
+    <title>XENIXbet | Student Campus Betting</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #f1f5f9;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        
+        body.light-mode {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        body.light-mode .glass {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        body.light-mode .bg-slate-900,
+        body.light-mode .bg-slate-900\/80,
+        body.light-mode .bg-slate-900\/90,
+        body.light-mode .bg-slate-900\/60 {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        body.light-mode .bg-slate-950 {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        body.light-mode .text-slate-100,
+        body.light-mode .text-slate-200,
+        body.light-mode .text-slate-300,
+        body.light-mode .text-white {
+            color: #0f172a !important;
+        }
+        body.light-mode .text-slate-400,
+        body.light-mode .text-slate-500 {
+            color: #475569 !important;
+        }
+        body.light-mode .border-slate-800,
+        body.light-mode .border-slate-700 {
+            border-color: #e2e8f0 !important;
+        }
+        body.light-mode input, 
+        body.light-mode select {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.light-mode .nav-tab-btn:not(.active) {
+            background-color: #ffffff !important;
+            color: #475569 !important;
+            border-color: #e2e8f0 !important;
+        }
+        /* Consistent, responsive layout across screen sizes */
+        html, body { overflow-x: hidden; }
+        body { min-width: 320px; }
+        body:not(.light-mode) {
+            background:
+                radial-gradient(circle at top right, rgba(14, 165, 233, 0.10), transparent 26rem),
+                radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.06), transparent 24rem),
+                #0b1120;
+        }
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { scrollbar-width: none; }
+        #header-user-bar { min-width: 0; }
+        #header-user-bar > div { white-space: nowrap; }
+        #matches-container > .glass { min-width: 0; }
+        .dashboard-tab { min-width: 0; }
+        main { min-height: calc(100vh - 140px); }
+        .nav-tab-btn { border: 1px solid transparent; }
+        .nav-tab-btn.active { box-shadow: 0 8px 24px rgba(14, 165, 233, 0.18); }
+        #matches-container .glass,
+        #tab-content-bets .glass,
+        #tab-content-leaderboard .glass,
+        #tab-content-boost .glass {
+            box-shadow: 0 18px 50px -28px rgba(0, 0, 0, 0.75);
+        }
+        #view-auth { box-shadow: 0 24px 70px -30px rgba(56, 189, 248, 0.28); }
+        button, a, input, select, textarea { transition: all 0.18s ease; }
+
+        @media (min-width: 768px) {
+            #matches-container { align-items: stretch; }
+            #matches-container > .glass { display: flex; flex-direction: column; }
+            #matches-container > .glass > :last-child { margin-top: auto; }
+        }
+
+        @media (max-width: 640px) {
+            header { padding: 0.625rem 0.75rem !important; }
+            header .max-w-6xl { gap: 0.5rem; }
+            #school-logo-container { padding: 0.45rem; }
+            #school-title-header { font-size: 1rem; }
+            #header-user-bar { gap: 0.35rem; }
+            #header-user-bar > div { padding: 0.35rem 0.45rem; }
+            #header-user-bar > div:nth-of-type(3) { display: none; }
+            #header-user-bar > button:last-child { display: none; }
+            main { padding: 0.75rem !important; }
+            #view-auth { margin: 1rem auto !important; padding: 1.25rem !important; }
+            #view-auth h2 { font-size: 1.5rem; }
+            nav { margin-inline: -0.25rem; padding-inline: 0.25rem; }
+            .nav-tab-btn { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+            #matches-container { grid-template-columns: minmax(0, 1fr) !important; }
+            #matches-container .glass { padding: 1rem; }
+            #tab-content-boost .glass { padding: 1.25rem; }
+            .modal-card, #bet-modal > div, #profile-modal > div { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased relative">
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+    <!-- TOP HEADER / NAVBAR -->
+    <header class="w-full glass sticky top-0 z-40 border-b border-slate-800 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="if(currentUser) switchNavTab('matches')">
+                <div id="school-logo-container" class="bg-sky-500/20 text-sky-400 p-2 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-trophy text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black gradient-text tracking-wider" id="school-title-header">XENIXbet</h1>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest hidden sm:block" id="school-subtitle-header">Campus Virtual Stakes</p>
+                </div>
+            </div>
+
+            <!-- AUTHED USER INFO & THEME TOGGLE -->
+            <div class="flex items-center gap-2">
+                <!-- LIGHT / DARK MODE QUICK SWITCH BUTTON -->
+                <button type="button" onclick="toggleTheme()" title="Switch Light/Dark Mode" class="bg-slate-900 hover:bg-slate-800 text-amber-400 p-2 rounded-xl border border-slate-800 transition text-xs flex items-center gap-1.5 cursor-pointer">
+                    <i id="theme-toggle-icon" class="fas fa-sun text-amber-400"></i>
+                    <span id="theme-toggle-label" class="hidden sm:inline text-[11px] font-semibold text-slate-300">White Mode</span>
+                </button>
+
+                <div id="header-user-bar" class="hidden items-center gap-3">
+                    <button type="button" onclick="openProfileModal(event)" class="bg-slate-900 hover:bg-slate-800 px-3 py-1.5 rounded-full border border-slate-800 flex items-center gap-2 text-xs transition cursor-pointer">
+                        <i class="fas fa-user-circle text-sky-400 text-sm"></i>
+                        <span id="display-username" class="font-semibold text-slate-200">User</span>
+                    </button>
+                    <div class="bg-slate-900 px-3 py-1.5 rounded-full border border-amber-500/30 flex items-center gap-2 text-xs" title="Spendable Wallet Balance">
+                        <i class="fas fa-coins text-amber-400 text-sm"></i>
+                        <span id="display-coin-balance" class="font-bold text-amber-300">0</span>
+                        <span class="text-[10px] text-slate-400">Coins</span>
+                    </div>
+                    <div class="bg-slate-900 px-3 py-1.5 rounded-full border border-purple-500/30 flex items-center gap-2 text-xs" title="Leaderboard Ranking Points">
+                        <i class="fas fa-star text-purple-400 text-sm"></i>
+                        <span id="display-point-balance" class="font-bold text-purple-300">0</span>
+                        <span class="text-[10px] text-slate-400">Pts</span>
+                    </div>
+                    <button type="button" onclick="openProfileModal(event)" title="Account & Settings" class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-2 rounded-xl border border-slate-700 transition text-xs cursor-pointer">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANNOUNCEMENT BANNER -->
+    <div id="campus-announcement-banner" class="hidden bg-cyan-500/10 border-b border-cyan-500/20 px-4 py-2 text-center text-xs text-cyan-300 font-medium"></div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="w-full max-w-6xl mx-auto p-4 flex-grow">
+
+        <!-- ================= AUTHENTICATION VIEW ================= -->
+        <div id="view-auth" class="w-full max-w-md mx-auto my-8 glass p-8 rounded-3xl shadow-2xl relative">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-black gradient-text">Welcome to XENIXbet</h2>
+                <p class="text-xs text-slate-400 mt-2">Sign in or create a local campus profile in this browser.</p>
+                <p class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-left text-xs leading-relaxed text-amber-200">Virtual coins have no cash value. Do not use this game for real-money wagers or prizes.</p>
+            </div>
+
+            <!-- AUTH TAB CONTROLS -->
+            <div class="flex bg-slate-900/80 p-1 rounded-xl mb-6 border border-slate-800">
+                <button type="button" id="tab-btn-login" onclick="switchAuthTab('login')" class="flex-1 py-2 text-xs font-bold rounded-lg transition bg-sky-600 text-white">
+                    Login
+                </button>
+                <button type="button" id="tab-btn-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white">
+                    Sign Up
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1 ml-1" for="login-username">Username / Student Email</label>
+                    <input type="text" id="login-username" autocomplete="username" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-sky-500 outline-none text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1 ml-1">Password</label>
+                    <input type="password" id="login-password" autocomplete="current-password" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-sky-500 outline-none text-white">
+                </div>
+                <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 rounded-xl shadow-lg transform active:scale-95 transition text-sm uppercase tracking-wider">
+                    ENTER STADIUM
+                </button>
+
+                <!-- ADMIN PORTAL ACCESS ENTRY -->
+                <div class="mt-4 text-center border-t border-slate-800/80 pt-3">
+                    <a href="admin.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300 hover:underline transition">
+                        <i class="fas fa-shield-alt text-xs"></i> Access Campus Admin Portal →
+                    </a>
+                </div>
+            </form>
+
+            <!-- SIGN UP FORM -->
+            <form id="form-signup" onsubmit="handleSignupSubmit(event)" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1 ml-1">Desired Username</label>
+                    <input type="text" id="signup-username" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-sky-500 outline-none text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1 ml-1">Student Email</label>
+                    <input type="email" id="signup-email" autocomplete="email" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-sky-500 outline-none text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1 ml-1">Select University</label>
+                    <select id="signup-university" required onchange="applySchoolBranding(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-sky-500 outline-none text-white">
+                        <option value="LASU">Lagos State University (LASU)</option>
+                        <option value="UNILAG">University of Lagos (UNILAG)</option>
+                        <option value="UI">University of Ibadan (UI)</option>
+                        <option value="OAU">Obafemi Awolowo University (OAU)</option>
+                        <option value="OOU">Olabisi Onabanjo University (OOU)</option>
+                        <option value="ABUAD">Afe Babalola University (ABUAD)</option>
+                        <option value="Covenant University">Covenant University (CU)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1 ml-1">Create Password</label>
+                    <input type="password" id="signup-password" required minlength="8" autocomplete="new-password" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-sky-500 outline-none text-white">
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg transform active:scale-95 transition text-sm uppercase tracking-wider">
+                    CREATE ACCOUNT (+5 STARTING COINS)
+                </button>
+
+                <!-- ADMIN PORTAL ACCESS ENTRY -->
+                <div class="mt-4 text-center border-t border-slate-800/80 pt-3">
+                    <a href="admin.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300 hover:underline transition">
+                        <i class="fas fa-shield-alt text-xs"></i> Access Campus Admin Portal →
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- ================= DASHBOARD APP VIEW ================= -->
+        <div id="view-dashboard" class="hidden space-y-6">
+
+            <!-- MAIN NAVIGATION TABS -->
+            <nav class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+                <button type="button" onclick="switchNavTab('matches')" id="nav-btn-matches" class="nav-tab-btn active bg-sky-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fas fa-futbol"></i> Matches
+                </button>
+                <button type="button" onclick="switchNavTab('boost')" id="nav-btn-boost" class="nav-tab-btn bg-slate-800 text-slate-400 hover:text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition whitespace-nowrap border border
+                    <i class="fas fa-gift text-amber-400"></i> Daily Boost
+                </button>
+                <button type="button" onclick="switchNavTab('leaderboard')" id="nav-btn-leaderboard" class="nav-tab-btn bg-slate-800 text-slate-400 hover:text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition whitespace-nowrap border border-slate-700">
+                    <i class="fas fa-medal text-yellow-400"></i> Leaderboard (Points)
+                </button>
+                <button type="button" onclick="switchNavTab('bets')" id="nav-btn-bets" class="nav-tab-btn bg-slate-800 text-slate-400 hover:text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition whitespace-nowrap border border-slate-700">
+                    <i class="fas fa-history text-sky-400"></i> My Bets
+                </button>
+            </nav>
+
+            <!-- TAB 1: MATCHES VIEW -->
+            <section id="tab-content-matches" class="dashboard-tab space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold">Upcoming Campus Matches</h3>
+                        <p class="text-xs text-slate-400">Each bet uses a fixed stake of 2 virtual coins. Win bets to gain Leaderboard Points.</p>
+                    </div>
+                </div>
+                <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Matches rendered dynamically -->
+                </div>
+            </section>
+
+            <!-- TAB 2: DAILY BOOST -->
+            <section id="tab-content-boost" class="dashboard-tab hidden space-y-6">
+                <div class="glass p-6 rounded-3xl border-l-4 border-sky-500 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Sponsored Ads</span>
+                            <span id="ad-views-counter-badge" class="text-xs text-slate-400 font-semibold">Checking verified rewards…</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold mt-2">Watch Sponsored Ad</h3>
+                        <p class="text-slate-400 text-sm mt-1">Coins are added only after the ad provider verifies a completed view on the server. Loading an ad script in the browser is not proof of a view.</p>
+                    </div>
+                    <button id="ad-reward-btn" onclick="watchAdReward()" class="w-full md:w-auto bg-sky-600 hover:bg-sky-500 text-white px-8 py-3 rounded-2xl font-bold shadow-lg transition active:scale-95 flex items-center justify-center gap-2 text-sm whitespace-nowrap">
+                        <i class="fas fa-play-circle"></i> Watch Ad (+2 Coins)
+                    </button>
+                </div>
+                <div id="ad-frame-wrap" class="hidden w-full rounded-2xl border border-slate-800 bg-slate-950 p-2">
+                    <div class="mb-2 flex items-center justify-between gap-3 px-1">
+                        <span class="text-xs font-semibold text-slate-400">Sponsored content</span>
+                        <div class="flex items-center gap-3">
+                            <a href="https://asiafilm.org/4/9bbc97c9d51b06ec6c483d0f9c04ec39" target="_blank" rel="noopener noreferrer" onclick="openAdInNewTab(event)" class="text-xs text-sky-400 hover:text-sky-300">Open ad in new tab</a>
+                            <button type="button" onclick="claimWatchedAd()" class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20">Watched — claim +2</button>
+                            <button type="button" onclick="closeAdFrame()" class="text-xs text-slate-400 hover:text-white">Close <i class="fas fa-times ml-1" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <iframe id="ad-frame" title="Sponsored advertisement" class="h-[420px] w-full rounded-xl border-0 bg-white" referrerpolicy="strict-origin-when-cross-origin" onload="handleAdFrameLoaded()"></iframe>
+                </div>
+            </section>
+
+            <!-- TAB 3: LEADERBOARD VIEW -->
+            <section id="tab-content-leaderboard" class="dashboard-tab hidden space-y-6">
+                <div class="glass p-6 sm:p-8 rounded-3xl border border-slate-800 space-y-6">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Campus Competition</span>
+                            <h3 class="text-2xl font-black mt-1">Campus Points Table</h3>
+                            <p class="text-slate-400 text-sm mt-2">See players registered in this browser for your campus, ranked by points earned from winning bets.</p>
+                        </div>
+                        <div class="rounded-2xl border border-sky-500/30 bg-sky-500/10 px-5 py-3 sm:text-right">
+                            <p class="text-xs text-slate-400">Your current position</p>
+                            <p id="user-rank-display" class="text-2xl font-black text-sky-400">#--</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden rounded-2xl border border-slate-800">
+                        <div class="grid grid-cols-[4rem_1fr_auto] gap-3 bg-slate-900 px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 sm:grid-cols-[5rem_1fr_8rem]">
+                            <span>Rank</span>
+                            <span>Player</span>
+                            <span class="text-right">Points</span>
+                        </div>
+                        <div id="leaderboard-list" class="divide-y divide-slate-800" aria-live="polite"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: MY BETS VIEW -->
+            <section id="tab-content-bets" class="dashboard-tab hidden space-y-4">
+                <div class="glass p-6 rounded-3xl border border-slate-800">
+                    <h3 class="font-bold text-lg mb-4">Your Bet History</h3>
+                    <div id="bets-history-container" class="space-y-3">
+                        <p class="text-slate-400 text-sm">No bets placed yet.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+        <p>XENIXbet &copy; 2026 | Campus Virtual Sports Competition System</p>
+    </footer>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass max-w-lg w-full p-6 rounded-3xl border border-slate-700 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-user-circle text-sky-400 text-xl"></i>
+                    <h3 class="font-bold text-base text-white">Student Profile</h3>
+                </div>
+                <button onclick="closeProfileModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div>
+                    <span class="text-[10px] text-slate-400 uppercase block">Username</span>
+                    <strong id="prof-modal-username" class="text-xs text-sky-400">--</strong>
+                </div>
+                <div>
+                    <span class="text-[10px] text-slate-400 uppercase block">University</span>
+                    <strong id="prof-modal-university" class="text-xs text-emerald-400">--</strong>
+                </div>
+                <div>
+                    <span class="text-[10px] text-slate-400 uppercase block">Coins</span>
+                    <strong id="prof-modal-coins" class="text-xs text-amber-400">0</strong>
+                </div>
+                <div>
+                    <span class="text-[10px] text-slate-400 uppercase block">Leaderboard Pts</span>
+                    <strong id="prof-modal-points" class="text-xs text-purple-400">0</strong>
+                </div>
+            </div>
+            <button onclick="handleLogout()" class="w-full bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 font-bold py-2.5 rounded-xl transition text-xs flex items-center justify-center gap-2">
+                <i class="fas fa-sign-out-alt"></i> Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- BET MODAL -->
+    <div id="bet-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass max-w-md w-full p-6 rounded-3xl border border-slate-700 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 id="modal-match-title" class="font-bold text-base">Match Bet Slip</h3>
+                <button onclick="closeBetModal()" class="text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modal-match-details" class="text-xs text-slate-300"></div>
+
+            <div class="space-y-2">
+                <label class="block text-xs text-slate-400 uppercase" for="modal-stake-input">Fixed Stake</label>
+                <input type="number" id="modal-stake-input" min="2" max="2" step="1" value="2" readonly aria-readonly="true" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm font-bold text-white outline-none">
+            </div>
+
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                <span class="text-slate-400">Potential Returns / Points:</span>
+                <span id="modal-potential-payout" class="font-bold text-amber-400 text-sm">0 Coins</span>
+            </div>
+
+            <button onclick="confirmPlaceBet()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 rounded-xl transition text-sm">
+                CONFIRM BET & STAKE COINS
+            </button>
+        </div>
+    </div>
+
+    <!-- COMPLETE SCRIPT -->
+    <script>
+        let currentUser = null;
+        let currentMatches = [];
+        let activeBetSelection = null;
+        const USERS_DB_KEY = 'xenix_users';
+        const SESSION_USER_KEY = 'xenix_current_user';
+        const MATCHES_DB_KEY = 'xenix_matches';
+        const BETS_DB_KEY = 'xenix_bets';
+        function readStore(key, fallback) {
+            try {
+                const stored = localStorage.getItem(key);
+                return stored ? JSON.parse(stored) : fallback;
+            } catch (error) {
+                console.error(`Invalid local storage data for ${key}.`, error);
+                return fallback;
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[char]));
+        }
+
+        async function hashPassword(value) {
+            if (!window.crypto?.subtle) throw new Error('Password hashing requires HTTPS or localhost.');
+            const data = new TextEncoder().encode(value);
+            const hash = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('xenix_theme') || 'dark';
+            if (savedTheme === 'light') document.body.classList.add('light-mode');
+            else document.body.classList.remove('light-mode');
+            updateThemeControl(savedTheme);
+        }
+
+        function updateThemeControl(theme) {
+            const icon = document.getElementById('theme-toggle-icon');
+            const label = document.getElementById('theme-toggle-label');
+            if (icon) icon.className = theme === 'light' ? 'fas fa-moon text-sky-400' : 'fas fa-sun text-amber-400';
+            if (label) {
+                label.textContent = theme === 'light' ? 'Dark Mode' : 'White Mode';
+                label.className = 'hidden sm:inline text-[11px] font-semibold text-slate-300';
+            }
+        }
+
+        function toggleTheme() {
+            const isLight = document.body.classList.toggle('light-mode');
+            const theme = isLight ? 'light' : 'dark';
+            localStorage.setItem('xenix_theme', theme);
+            updateThemeControl(theme);
+        }
+
+        function applySchoolBranding(selectedSchoolCode) {
+            const schoolData = readStore('XENIXBET_SCHOOL_CONFIGS', {})[selectedSchoolCode] || {};
+            const titleEl = document.getElementById('school-title-header');
+            const bannerEl = document.getElementById('campus-announcement-banner');
+            if (titleEl) titleEl.textContent = schoolData.title || 'XENIXbet';
+            if (bannerEl) {
+                bannerEl.textContent = schoolData.announcement || '';
+                bannerEl.classList.toggle('hidden', !schoolData.announcement);
+            }
+            const logoContainer = document.getElementById('school-logo-container');
+            if (logoContainer) {
+                logoContainer.replaceChildren();
+                const logoSource = typeof schoolData.logoData === 'string' && /^data:image\/webp;base64,[a-z0-9+/=]+$/i.test(schoolData.logoData)
+                    ? schoolData.logoData
+                    : typeof schoolData.logoUrl === 'string' && /^https:\/\//i.test(schoolData.logoUrl) ? schoolData.logoUrl : '';
+                if (logoSource) {
+                    const image = document.createElement('img');
+                    image.src = logoSource;
+                    image.alt = `${selectedSchoolCode} logo`;
+                    image.className = 'h-10 w-10 rounded-lg object-contain';
+                    image.onerror = () => image.remove();
+                    logoContainer.append(image);
+                }
+                if (!logoContainer.childElementCount) {
+                    const icon = document.createElement('i');
+                    icon.className = 'fas fa-trophy text-xl';
+                    logoContainer.append(icon);
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            seedInitialData();
+            checkSession();
+        });
+
+        function seedInitialData() {
+            if (!localStorage.getItem(MATCHES_DB_KEY)) localStorage.setItem(MATCHES_DB_KEY, JSON.stringify([]));
+            if (!localStorage.getItem(USERS_DB_KEY)) localStorage.setItem(USERS_DB_KEY, JSON.stringify([]));
+            if (!localStorage.getItem(BETS_DB_KEY)) localStorage.setItem(BETS_DB_KEY, JSON.stringify([]));
+        }
+
+        function showAppNotice(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const notice = document.createElement('div');
+            notice.className = `pointer-events-auto rounded-xl border px-4 py-3 text-sm shadow-lg ${type === 'error' ? 'border-rose-500/40 bg-rose-950 text-rose-100' : 'border-sky-500/40 bg-slate-900 text-slate-100'}`;
+            notice.textContent = message;
+            container.append(notice);
+            window.setTimeout(() => notice.remove(), 6000);
+        }
+
+        function checkSession() {
+            const savedUser = localStorage.getItem(SESSION_USER_KEY);
+            const user = savedUser && readStore(USERS_DB_KEY, []).find(item => item.username.toLowerCase() === savedUser.toLowerCase());
+            if (user) {
+                currentUser = user.username;
+                applySchoolBranding(user.university);
+                document.getElementById('view-auth').classList.add('hidden');
+                document.getElementById('view-dashboard').classList.remove('hidden');
+                document.getElementById('header-user-bar').classList.remove('hidden');
+                document.getElementById('header-user-bar').classList.add('flex');
+                updateUI();
+            } else {
+                currentUser = null;
+                localStorage.removeItem(SESSION_USER_KEY);
+                document.getElementById('view-auth').classList.remove('hidden');
+                document.getElementById('view-dashboard').classList.add('hidden');
+                document.getElementById('header-user-bar').classList.add('hidden');
+                document.getElementById('header-user-bar').classList.remove('flex');
+            }
+        }
+
+        function switchAuthTab(tab) {
+            const loginBtn = document.getElementById('tab-btn-login');
+            const signupBtn = document.getElementById('tab-btn-signup');
+            const loginForm = document.getElementById('form-login');
+            const signupForm = document.getElementById('form-signup');
+
+            if (tab === 'login') {
+                loginBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition bg-sky-600 text-white";
+                signupBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white";
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                signupBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition bg-emerald-600 text-white";
+                loginBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white";
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            const usernameInput = document.getElementById('login-username').value.trim();
+            const passwordInput = document.getElementById('login-password').value;
+            try {
+                const users = readStore(USERS_DB_KEY, []);
+                const passHash = await hashPassword(passwordInput);
+                const user = users.find(item =>
+                    item.username.toLowerCase() === usernameInput.toLowerCase() ||
+                    item.email?.toLowerCase() === usernameInput.toLowerCase()
+                );
+                if (!user || user.passHash !== passHash) {
+                    alert('Invalid credentials.');
+                    return;
+                }
+                currentUser = user.username;
+                localStorage.setItem(SESSION_USER_KEY, currentUser);
+                applySchoolBranding(user.university);
+                checkSession();
+            } catch (error) {
+                alert(error.message || 'Unable to sign in.');
+            }
+        }
+
+        async function handleSignupSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('signup-username').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const university = document.getElementById('signup-university').value;
+            const password = document.getElementById('signup-password').value;
+
+            if (password.length < 8) {
+                alert('Use a password with at least 8 characters.');
+                return;
+            }
+
+            if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) {
+                alert('Usernames must be 3–24 letters, numbers, or underscores.');
+                return;
+            }
+            try {
+                const users = readStore(USERS_DB_KEY, []);
+                if (users.some(item => item.username.toLowerCase() === username.toLowerCase() || item.email?.toLowerCase() === email.toLowerCase())) {
+                    alert('That username or email is already registered.');
+                    return;
+                }
+                const passHash = await hashPassword(password);
+                users.push({ username, email, university, passHash, coins: 5, points: 0 });
+                localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+                currentUser = username;
+                localStorage.setItem(SESSION_USER_KEY, currentUser);
+                applySchoolBranding(university);
+                checkSession();
+            } catch (error) {
+                alert(error.message || 'Unable to create account.');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem(SESSION_USER_KEY);
+            closeProfileModal();
+            checkSession();
+        }
+
+        function switchNavTab(tabName) {
+            ['matches', 'boost', 'leaderboard', 'bets'].forEach(t => {
+                const btn = document.getElementById(`nav-btn-${t}`);
+                const content = document.getElementById(`tab-content-${t}`);
+                if (!btn || !content) return;
+                if (t === tabName) {
+                    btn.classList.add('bg-sky-600', 'text-white', 'active');
+                    content.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('bg-sky-600', 'text-white', 'active');
+                    content.classList.add('hidden');
+                }
+            });
+            updateUI();
+        }
+
+        function getUserData(username = currentUser) {
+            return readStore(USERS_DB_KEY, []).find(user => user.username.toLowerCase() === String(username || '').toLowerCase()) || { coins: 0, points: 0, university: '' };
+        }
+
+        function renderMatches() {
+            const container = document.getElementById('matches-container');
+            if (!container) return;
+            const user = getUserData();
+            const scheduled = readStore(MATCHES_DB_KEY, []).filter(match =>
+                match.status === 'scheduled' &&
+                (match.school || 'LASU') === user.university &&
+                (!match.kickoffAt || new Date(match.kickoffAt).getTime() > Date.now())
+            );
+            currentMatches = scheduled || [];
+            if (!scheduled.length) {
+                container.innerHTML = '<p class="glass rounded-2xl p-5 text-sm text-slate-400">No upcoming fixtures for your campus yet. Check back after your campus admin publishes one.</p>';
+                return;
+            }
+            container.innerHTML = scheduled.map(m => `
+                <div class="glass p-5 rounded-3xl border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between text-xs text-slate-400 pb-2 border-b border-slate-800">
+                        <span class="bg-sky-500/10 text-sky-400 px-2.5 py-0.5 rounded-full font-bold uppercase">${escapeHtml(m.school || user.university)}</span>
+                        <span>${m.kickoffAt ? escapeHtml(new Date(m.kickoffAt).toLocaleString()) : ''}</span>
+                    </div>
+                    <div class="flex items-center justify-between py-2 text-sm font-black text-center">
+                        <span class="text-slate-100 flex-1">${escapeHtml(m.home)}</span>
+                        <span class="px-2 text-xs text-amber-400 font-bold">VS</span>
+                        <span class="text-slate-100 flex-1">${escapeHtml(m.away)}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="openBetModal('${escapeHtml(m.id)}', '1')" class="bg-slate-900 border border-slate-700 p-2.5 rounded-xl text-xs font-bold text-sky-400">1 (${escapeHtml(m.odds['1'])})</button>
+                        <button onclick="openBetModal('${escapeHtml(m.id)}', 'X')" class="bg-slate-900 border border-slate-700 p-2.5 rounded-xl text-xs font-bold text-sky-400">X (${escapeHtml(m.odds['X'])})</button>
+                        <button onclick="openBetModal('${escapeHtml(m.id)}', '2')" class="bg-slate-900 border border-slate-700 p-2.5 rounded-xl text-xs font-bold text-sky-400">2 (${escapeHtml(m.odds['2'])})</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openBetModal(matchId, pick) {
+            const user = getUserData();
+            if (Number(user.coins) < 2) {
+                alert('You need at least 2 coins to place a bet. Earn coins from the sponsored-ad reward.');
+                return;
+            }
+            const match = currentMatches.find(m => m.id === matchId && m.status === 'scheduled');
+            if (!match) return;
+            if (!['1', 'X', '2'].includes(pick) || !Number.isFinite(Number(match.odds?.[pick])) || Number(match.odds[pick]) < 1.01) return;
+            activeBetSelection = { matchId, pick, odds: match.odds[pick], home: match.home, away: match.away };
+            document.getElementById('modal-match-title').textContent = `${match.home} vs ${match.away}`;
+            document.getElementById('modal-match-details').textContent = `Pick: ${pick} @ ${match.odds[pick]}`;
+            calculatePayout();
+            document.getElementById('bet-modal').classList.remove('hidden');
+        }
+
+        function closeBetModal() {
+            document.getElementById('bet-modal').classList.add('hidden');
+            activeBetSelection = null;
+        }
+
+        function calculatePayout() {
+            if (!activeBetSelection) return;
+            const stake = parseFloat(document.getElementById('modal-stake-input').value) || 0;
+            document.getElementById('modal-potential-payout').textContent = `${Math.round(stake * activeBetSelection.odds * 100) / 100} Coins`;
+        }
+
+        function confirmPlaceBet() {
+            if (!activeBetSelection || !currentUser) return;
+            const stake = 2;
+            if (Number(document.getElementById('modal-stake-input').value) !== stake) {
+                alert('Each bet must use exactly 2 coins.');
+                return;
+            }
+            const users = readStore(USERS_DB_KEY, []);
+            const user = users.find(item => item.username.toLowerCase() === currentUser.toLowerCase());
+            const match = readStore(MATCHES_DB_KEY, []).find(item =>
+                item.id === activeBetSelection.matchId && item.status === 'scheduled' &&
+                (!item.kickoffAt || new Date(item.kickoffAt).getTime() > Date.now())
+            );
+            if (!match) {
+                alert('This fixture is no longer available for betting.');
+                closeBetModal();
+                updateUI();
+                return;
+            }
+            if (!user || Number(user.coins) < stake) {
+                alert('Insufficient coins. You need 2 coins to place a bet.');
+                return;
+            }
+            user.coins -= stake;
+            localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+            const bets = readStore(BETS_DB_KEY, []);
+            bets.push({
+                id: `b_${Date.now()}`,
+                user: currentUser,
+                matchId: match.id,
+                school: user.university,
+                matchTitle: `${match.home} vs ${match.away}`,
+                pick: activeBetSelection.pick,
+                stake,
+                odds: Number(match.odds[activeBetSelection.pick]),
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            });
+            localStorage.setItem(BETS_DB_KEY, JSON.stringify(bets));
+            closeBetModal();
+            updateUI();
+        }
+
+        function openProfileModal() {
+            if (!currentUser) return;
+            const data = getUserData(currentUser);
+            document.getElementById('prof-modal-username').textContent = currentUser;
+            document.getElementById('prof-modal-university').textContent = data.university || 'N/A';
+            document.getElementById('prof-modal-coins').textContent = data.coins;
+            document.getElementById('prof-modal-points').textContent = data.points || 0;
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        function updateUI() {
+            if (!currentUser) return;
+            const data = getUserData();
+            document.getElementById('display-username').textContent = currentUser;
+            document.getElementById('display-coin-balance').textContent = data.coins;
+            document.getElementById('display-point-balance').textContent = data.points || 0;
+            renderMatches();
+            renderLeaderboard(data);
+            renderBetHistory();
+            renderRewards(data);
+            if (!document.getElementById('profile-modal').classList.contains('hidden')) openProfileModal();
+        }
+
+        function renderRewards(user) {
+            const today = new Date().toISOString().slice(0, 10);
+            const stats = user.adRewards?.date === today ? user.adRewards : { date: today, claims: 0 };
+            const remaining = Math.max(0, 5 - (Number(stats.claims) || 0));
+            const badge = document.getElementById('ad-views-counter-badge');
+            const button = document.getElementById('ad-reward-btn');
+            if (badge) badge.textContent = `${remaining} / 5 available today`;
+            if (button) button.disabled = remaining === 0;
+        }
+
+        function renderLeaderboard(currentData) {
+            const users = readStore(USERS_DB_KEY, []).filter(user => user.university === currentData.university);
+            users.sort((first, second) =>
+                (Number(second.points) || 0) - (Number(first.points) || 0) ||
+                first.username.localeCompare(second.username, undefined, { sensitivity: 'base' })
+            );
+            const rank = users.findIndex(user => user.username.toLowerCase() === currentUser.toLowerCase());
+            document.getElementById('user-rank-display').textContent = rank < 0 ? '#--' : `#${rank + 1}`;
+            const list = document.getElementById('leaderboard-list');
+            list.innerHTML = users.length ? users.map((user, index) => {
+                const isCurrentUser = user.username.toLowerCase() === currentUser.toLowerCase();
+                const points = Number(user.points) || 0;
+                const rankLabel = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`;
+                return `
+                    <div class="grid grid-cols-[4rem_1fr_auto] items-center gap-3 px-4 py-3 text-sm sm:grid-cols-[5rem_1fr_8rem] ${isCurrentUser ? 'bg-sky-500/10 ring-1 ring-inset ring-sky-500/30' : 'bg-slate-950/50'}">
+                        <span class="font-bold ${index < 3 ? 'text-amber-300' : 'text-slate-400'}">${rankLabel}</span>
+                        <span class="min-w-0 truncate font-semibold ${isCurrentUser ? 'text-sky-300' : 'text-slate-200'}">${escapeHtml(user.username)}${isCurrentUser ? ' <span class="text-[10px] font-bold uppercase text-sky-400">You</span>' : ''}</span>
+                        <strong class="text-right text-purple-300">${points} <span class="text-[10px] font-medium text-slate-400">pts</span></strong>
+                    </div>`;
+            }).join('') : '<p class="px-4 py-8 text-center text-sm text-slate-400">No players have joined this campus leaderboard yet.</p>';
+        }
+
+        function renderBetHistory() {
+            const bets = readStore(BETS_DB_KEY, []).filter(bet => bet.user.toLowerCase() === currentUser.toLowerCase()).reverse();
+            const container = document.getElementById('bets-history-container');
+            container.innerHTML = bets.length ? bets.map(bet => `
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-xs">
+                    <div><strong>${escapeHtml(bet.matchTitle)}</strong><p class="mt-1 text-slate-400">Pick ${escapeHtml(bet.pick)} · ${Number(bet.stake)} coins @ ${Number(bet.odds)}</p></div>
+                    <span class="font-bold ${bet.status === 'won' ? 'text-emerald-400' : bet.status === 'lost' ? 'text-rose-400' : 'text-amber-300'}">${escapeHtml(bet.status)}${bet.status === 'pending' ? '' : ` · returned ${Number(bet.returnedCoins) || 0}`}</span>
+                </div>`).join('') : '<p class="text-slate-400 text-sm">No bets placed yet.</p>';
+        }
+
+        window.addEventListener('storage', event => {
+            if ([USERS_DB_KEY, MATCHES_DB_KEY, BETS_DB_KEY, 'XENIXBET_SCHOOL_CONFIGS'].includes(event.key)) {
+                if (event.key === 'XENIXBET_SCHOOL_CONFIGS' && currentUser) applySchoolBranding(getUserData().university);
+                updateUI();
+            }
+        });
+
+        let adRewardLoading = false;
+        let adRewardPending = false;
+        let adRewardAwarded = false;
+        const AD_SCRIPT_URL = 'https://asiafilm.org/4/9bbc97c9d51b06ec6c483d0f9c04ec39';
+
+        function awardAdReward() {
+            if (adRewardAwarded) return;
+
+            const users = readStore(USERS_DB_KEY, []);
+            const user = users.find(item => item.username.toLowerCase() === currentUser.toLowerCase());
+            if (!user) {
+                alert('Could not find your account. Please sign in again.');
+                return;
+            }
+
+            const today = new Date().toISOString().slice(0, 10);
+            if (!user.adRewards || user.adRewards.date !== today) user.adRewards = { date: today, claims: 0 };
+            if (user.adRewards.claims >= 5) {
+                alert('You have reached the five sponsored-ad reward limit for today.');
+                return;
+            }
+
+            adRewardAwarded = true;
+            user.adRewards.claims = (Number(user.adRewards.claims) || 0) + 1;
+            user.coins = (Number(user.coins) || 0) + 2;
+            localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+            updateUI();
+            showAppNotice('+2 virtual coins added for the watched ad.');
+        }
+
+        function handleAdFrameLoaded() {
+            if (!adRewardPending) return;
+            window.setTimeout(() => {
+                if (adRewardPending) awardAdReward();
+            }, 10000);
+        }
+
+        function watchAdReward() {
+            if (!currentUser) {
+                alert('Please sign in before viewing the sponsored ad.');
+                return;
+            }
+            if (adRewardLoading) return;
+
+            const users = readStore(USERS_DB_KEY, []);
+            const user = users.find(item => item.username.toLowerCase() === currentUser.toLowerCase());
+            if (!user) {
+                alert('Could not find your account. Please sign in again.');
+                return;
+            }
+
+            const today = new Date().toISOString().slice(0, 10);
+            if (!user.adRewards || user.adRewards.date !== today) user.adRewards = { date: today, claims: 0 };
+            if (user.adRewards.claims >= 5) {
+                alert('You have reached the five sponsored-ad reward limit for today.');
+                return;
+            }
+
+            adRewardLoading = true;
+            adRewardPending = true;
+            adRewardAwarded = false;
+            const frameWrap = document.getElementById('ad-frame-wrap');
+            const frame = document.getElementById('ad-frame');
+
+            if (frame && frameWrap) {
+                frame.src = AD_SCRIPT_URL;
+                frameWrap.classList.remove('hidden');
+                frameWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                window.open(AD_SCRIPT_URL, '_blank', 'noopener,noreferrer');
+            }
+
+            showAppNotice('Sponsored ad opened. Keep it visible for at least 10 seconds.');
+            window.setTimeout(finishAdRewardAttempt, 1500);
+        }
+
+        function closeAdFrame() {
+            const frameWrap = document.getElementById('ad-frame-wrap');
+            const frame = document.getElementById('ad-frame');
+            if (frame) frame.removeAttribute('src');
+            if (frameWrap) frameWrap.classList.add('hidden');
+            adRewardPending = false;
+        }
+
+        function finishAdRewardAttempt() {
+            adRewardLoading = false;
+            document.querySelectorAll('#ad-reward-btn').forEach(button => {
+                button.disabled = false;
+                button.classList.remove('opacity-60', 'cursor-wait');
+            });
+        }
+
+        function openAdInNewTab(event) {
+            event.preventDefault();
+            window.open(AD_SCRIPT_URL, '_blank', 'noopener,noreferrer');
+            adRewardPending = true;
+            adRewardAwarded = false;
+            window.setTimeout(() => {
+                if (adRewardPending) awardAdReward();
+            }, 10000);
+        }
+
+        function claimWatchedAd() {
+            if (!adRewardPending) {
+                showAppNotice('Open and view the sponsored ad before claiming.', 'error');
+                return;
+            }
+            awardAdReward();
+            adRewardPending = false;
+        }
+    </script>
+</body>
+</html>

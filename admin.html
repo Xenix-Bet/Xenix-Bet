@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XENIXbet - Multi-Campus Admin Gateway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html, body { min-width: 320px; overflow-x: hidden; }
+        body { align-items: stretch; }
+        #auth-screen { margin: auto; }
+        #admin-dashboard { margin-inline: auto; }
+        #school-matches-list > div { min-width: 0; }
+
+        @media (max-width: 640px) {
+            body { padding: 0.75rem !important; justify-content: flex-start; }
+            #auth-screen { padding: 1.25rem; }
+            #admin-dashboard { min-height: 100vh; padding-block: 0.75rem; }
+            #admin-dashboard > header { align-items: flex-start; gap: 0.75rem; padding: 0.75rem; }
+            #admin-dashboard > header > div:last-child { flex-direction: column; align-items: stretch; }
+            #admin-dashboard > header > div:last-child a,
+            #admin-dashboard > header > div:last-child button { text-align: center; }
+            #admin-dashboard section { padding: 1rem; }
+            #admin-dashboard .grid.grid-cols-3 { grid-template-columns: 1fr; }
+            #school-matches-list > div { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+            #school-matches-list > div > div:last-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+            #school-matches-list select { min-width: 0; }
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(34, 211, 238, 0.07), transparent 28rem),
+                radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.05), transparent 24rem),
+                #020617;
+        }
+        #auth-screen,
+        #admin-dashboard > header,
+        #admin-dashboard section {
+            box-shadow: 0 18px 48px -30px rgba(34, 211, 238, 0.22);
+        }
+        input, select, textarea, button, a { transition: all 0.18s ease; }
+        input:focus, select:focus, textarea:focus { border-color: #22d3ee !important; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.08); }
+        #school-matches-list > div { transition: border-color 0.18s ease, transform 0.18s ease; }
+        #school-matches-list > div:hover { border-color: rgba(34, 211, 238, 0.24); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans flex flex-col justify-center items-center p-4">
+
+    <!-- AUTH GATEWAY -->
+    <div id="auth-screen" class="bg-slate-900 border border-slate-800 p-8 rounded-3xl w-full max-w-md shadow-2xl">
+        <div class="text-center mb-6">
+            <span class="bg-red-500/10 text-red-400 border border-red-500/20 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Admin access</span>
+            <h1 class="text-2xl font-black text-cyan-400 tracking-wider uppercase mt-3">Campus Admin Gateway</h1>
+            <p class="text-xs text-slate-400 mt-1">Enter the admin password to manage fixtures and campus branding.</p>
+            <p class="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-left text-xs leading-relaxed text-amber-200">Demo mode: changes are stored only in this browser profile.</p>
+        </div>
+        
+        <form id="admin-login-form" class="space-y-4">
+            <div>
+                <label for="admin-pass" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Admin Password</label>
+                <input type="password" id="admin-pass" placeholder="Enter admin password" autocomplete="current-password" required
+                    class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+            </div>
+
+            <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-3 rounded-xl transition uppercase tracking-wider text-sm shadow-lg">
+                Unlock Admin Portal
+            </button>
+            <p id="auth-error" class="text-red-400 text-xs text-center hidden font-medium">Access Denied: Invalid Access Key or Credentials</p>
+        </form>
+
+        <div class="mt-6 text-center border-t border-slate-800/80 pt-4">
+            <a href="index.html" class="text-xs text-slate-400 hover:text-white transition">
+                ← Return to Public Student Platform
+            </a>
+        </div>
+    </div>
+
+    <!-- ISOLATED CAMPUS ADMIN DASHBOARD (Hidden by default) -->
+    <div id="admin-dashboard" class="hidden w-full max-w-4xl min-h-screen flex flex-col py-6 space-y-6">
+        
+        <!-- HEADER BAR -->
+        <header class="bg-slate-900 border border-slate-800 px-6 py-4 rounded-2xl flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="bg-cyan-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded uppercase">Campus Admin</span>
+                <div>
+                    <h2 class="font-bold text-sm text-slate-200" id="logged-admin-display">Campus Admin</h2>
+                    <label class="sr-only" for="portal-school-select">Choose campus to manage</label>
+                    <select id="portal-school-select" class="mt-1 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-cyan-300">
+                        <option value="LASU">Lagos State University (LASU)</option>
+                        <option value="UNILAG">University of Lagos (UNILAG)</option>
+                        <option value="UI">University of Ibadan (UI)</option>
+                        <option value="OAU">Obafemi Awolowo University (OAU)</option>
+                        <option value="OOU">Olabisi Onabanjo University (OOU)</option>
+                        <option value="ABUAD">Afe Babalola University (ABUAD)</option>
+                        <option value="Covenant University">Covenant University (CU)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-xs bg-slate-800 hover:bg-slate-700 px-3.5 py-2 rounded-xl text-slate-300 transition">
+                    Preview Student Site
+                </a>
+                <button id="logout-btn" onclick="handleAdminLogout()" class="text-xs bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 px-3.5 py-2 rounded-xl transition font-semibold">
+                    Lock Session
+                </button>
+            </div>
+        </header>
+
+        <main class="space-y-6 flex-1">
+            
+            <!-- SECTION 1: CAMPUS BRANDING & ANNOUNCEMENTS -->
+            <section class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+                <div class="border-b border-slate-800 pb-3 flex justify-between items-center">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+                        1. Institutional Branding & Banner Notice
+                    </h3>
+                    <span class="text-xs text-cyan-400 font-mono" id="branding-school-scope">[LASU]</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">School Logo URL</label>
+                        <input type="url" id="logo-url-input" placeholder="https://example.com/logo.png" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                        <label for="logo-file-input" class="mt-3 block text-xs font-semibold text-slate-400 mb-1.5">Or upload a campus / club logo</label>
+                        <input type="file" id="logo-file-input" accept="image/png,image/jpeg,image/webp" class="w-full text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-700 file:px-3 file:py-2 file:text-white">
+                        <img id="logo-preview" alt="Campus logo preview" class="hidden mt-2 h-16 w-16 rounded-xl border border-slate-700 bg-white object-contain p-1">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5">Campus Display Title Override</label>
+                        <input type="text" id="campus-title-input" placeholder="e.g. ABUAD Sports League" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1.5">Live Broadcast Announcement Banner</label>
+                    <textarea id="announcement-input" rows="2" placeholder="e.g. VC Cup Finals kick off on Friday! Stake responsibly."
+                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-500"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <span id="branding-save-status" class="text-xs text-emerald-400 font-medium hidden">✓ Institutional settings saved</span>
+                    <button onclick="saveSchoolBranding()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider transition">
+                        Save Branding Settings
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: MATCH CREATION (SCOPED strictly to logged campus) -->
+            <section class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+                <div class="border-b border-slate-800 pb-3 flex justify-between items-center">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+                        2. Create & Publish Campus Match Fixture
+                    </h3>
+                    <span class="text-xs text-slate-400">Scoped strictly to logged-in campus</span>
+                </div>
+
+                <form id="create-match-form" onsubmit="handleCreateMatch(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Home Department / Team</label>
+                            <input type="text" id="match-home" placeholder="e.g. Mechanical Eng." required 
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Away Department / Team</label>
+                            <input type="text" id="match-away" placeholder="e.g. Law Faculty" required 
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Home Win Odds (1)</label>
+                            <input type="number" step="0.01" min="1.01" id="odds-1" placeholder="1.85" required 
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Draw Odds (X)</label>
+                            <input type="number" step="0.01" min="1.01" id="odds-x" placeholder="3.10" required 
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Away Win Odds (2)</label>
+                            <input type="number" step="0.01" min="1.01" id="odds-2" placeholder="2.50" required 
+                                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1.5" for="match-kickoff">Kick-off time</label>
+                        <input type="datetime-local" id="match-kickoff" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-cyan-500">
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition text-xs uppercase tracking-wider">
+                        Publish Live Match Fixture
+                    </button>
+                </form>
+            </section>
+
+            <!-- SECTION 3: MANAGE ACTIVE MATCHES FOR THIS SCHOOL -->
+            <section class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+                <div class="border-b border-slate-800 pb-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+                        3. Manage fixtures (<span id="active-matches-school-tag" class="text-cyan-400">LASU</span>)
+                    </h3>
+                    <p class="mt-1 text-xs text-slate-400">Use “Remove fixture” to manually take a match off the student site. Pending stakes are refunded automatically.</p>
+                </div>
+                <div id="school-matches-list" class="space-y-3">
+                    <!-- Matches rendered dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        const AUTH_KEY = 'TOAA';
+        const CONFIG_KEY = 'XENIXBET_SCHOOL_CONFIGS';
+        const MATCHES_KEY = 'xenix_matches';
+
+        let currentSchool = '';
+        let currentAdminUser = 'Campus Admin';
+        let uploadedLogoData = '';
+
+        function sanitizeInput(str) {
+            if (!str) return '';
+            return str.replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const kickoffInput = document.getElementById('match-kickoff');
+            const localNow = new Date();
+            localNow.setMinutes(localNow.getMinutes() - localNow.getTimezoneOffset());
+            kickoffInput.min = localNow.toISOString().slice(0, 16);
+
+            const rememberedSchool = localStorage.getItem('XENIX_ADMIN_LAST_SCHOOL');
+            currentSchool = ['LASU', 'UNILAG', 'UI', 'OAU', 'OOU', 'ABUAD', 'Covenant University'].includes(rememberedSchool) ? rememberedSchool : 'LASU';
+            document.getElementById('portal-school-select').value = currentSchool;
+            document.getElementById('portal-school-select').addEventListener('change', event => {
+                currentSchool = event.target.value;
+                localStorage.setItem('XENIX_ADMIN_LAST_SCHOOL', currentSchool);
+                updateCampusScope();
+            });
+            document.getElementById('logo-file-input').addEventListener('change', handleLogoUpload);
+            if (sessionStorage.getItem('XENIX_ADMIN_AUTH') === 'true') showDashboard();
+        });
+
+        function showAdminError(message) {
+            const error = document.getElementById('auth-error');
+            error.textContent = message;
+            error.classList.remove('hidden');
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = document.getElementById('admin-pass').value;
+            if (password === AUTH_KEY) {
+                sessionStorage.setItem('XENIX_ADMIN_AUTH', 'true');
+                document.getElementById('auth-error').classList.add('hidden');
+                showDashboard();
+            } else {
+                showAdminError('Incorrect admin password.');
+            }
+        });
+
+        function handleAdminLogout() {
+            sessionStorage.removeItem('XENIX_ADMIN_AUTH');
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            document.getElementById('admin-pass').value = '';
+        }
+
+        function showDashboard() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('admin-dashboard').classList.remove('hidden');
+            document.getElementById('logged-admin-display').textContent = 'Campus Admin';
+            document.getElementById('portal-school-select').value = currentSchool;
+            updateCampusScope();
+        }
+
+        function updateCampusScope() {
+            document.getElementById('branding-school-scope').textContent = `[${currentSchool}]`;
+            document.getElementById('active-matches-school-tag').textContent = currentSchool;
+            loadSchoolBranding();
+            renderSchoolMatches();
+        }
+
+        function loadSchoolBranding() {
+            const data = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}')[currentSchool] || {};
+            document.getElementById('logo-url-input').value = data.logoUrl || '';
+            uploadedLogoData = data.logoData || '';
+            document.getElementById('logo-file-input').value = '';
+            const preview = document.getElementById('logo-preview');
+            const previewSource = uploadedLogoData || data.logoUrl || '';
+            preview.src = previewSource;
+            preview.classList.toggle('hidden', !previewSource);
+            document.getElementById('campus-title-input').value = data.title || `${currentSchool} Campus League`;
+            document.getElementById('announcement-input').value = data.announcement || '';
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                alert('Choose a PNG, JPEG, or WebP logo smaller than 5 MB.');
+                event.target.value = '';
+                return;
+            }
+            const image = new Image();
+            const objectUrl = URL.createObjectURL(file);
+            image.onload = () => {
+                const scale = Math.min(1, 256 / Math.max(image.naturalWidth, image.naturalHeight));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+                canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+                uploadedLogoData = canvas.toDataURL('image/webp', 0.82);
+                const preview = document.getElementById('logo-preview');
+                preview.src = uploadedLogoData;
+                preview.classList.remove('hidden');
+                URL.revokeObjectURL(objectUrl);
+            };
+            image.onerror = () => {
+                URL.revokeObjectURL(objectUrl);
+                event.target.value = '';
+                alert('Unable to read that logo image.');
+            };
+            image.src = objectUrl;
+        }
+
+        function saveSchoolBranding() {
+            const configs = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
+            configs[currentSchool] = {
+                logoUrl: document.getElementById('logo-url-input').value.trim(),
+                logoData: uploadedLogoData,
+                title: document.getElementById('campus-title-input').value.trim(),
+                announcement: document.getElementById('announcement-input').value.trim(),
+                updatedAt: new Date().toISOString()
+            };
+            localStorage.setItem(CONFIG_KEY, JSON.stringify(configs));
+            const status = document.getElementById('branding-save-status');
+            status.textContent = '✓ Campus settings saved in this browser';
+            status.classList.remove('hidden');
+            window.setTimeout(() => status.classList.add('hidden'), 3000);
+        }
+
+        function handleCreateMatch(e) {
+            e.preventDefault();
+            const home = document.getElementById('match-home').value.trim();
+            const away = document.getElementById('match-away').value.trim();
+            const odds1 = parseFloat(document.getElementById('odds-1').value);
+            const oddsX = parseFloat(document.getElementById('odds-x').value);
+            const odds2 = parseFloat(document.getElementById('odds-2').value);
+            const kickoffInput = document.getElementById('match-kickoff');
+            const kickoff = new Date(kickoffInput.value);
+
+            if (!home || !away || home.toLowerCase() === away.toLowerCase()) {
+                alert('Enter two different team names.');
+                return;
+            }
+            if (![odds1, oddsX, odds2].every(odds => Number.isFinite(odds) && odds >= 1.01)) {
+                alert('Enter valid odds of 1.01 or higher for all three outcomes.');
+                return;
+            }
+            if (!kickoffInput.value || Number.isNaN(kickoff.getTime())) {
+                alert('Choose the fixture kick-off date and time.');
+                kickoffInput.focus();
+                return;
+            }
+            if (kickoff <= new Date()) {
+                alert('The selected kick-off time has already passed. Choose a future date and time.');
+                kickoffInput.focus();
+                return;
+            }
+
+            const matches = JSON.parse(localStorage.getItem(MATCHES_KEY) || '[]');
+            matches.push({
+                id: `m_${Date.now()}`,
+                school: currentSchool,
+                home,
+                away,
+                odds: { '1': odds1, 'X': oddsX, '2': odds2 },
+                status: 'scheduled',
+                kickoffAt: kickoff.toISOString(),
+                createdAt: new Date().toISOString()
+            });
+            localStorage.setItem(MATCHES_KEY, JSON.stringify(matches));
+            document.getElementById('create-match-form').reset();
+            renderSchoolMatches();
+        }
+
+        function deleteMatch(matchId) {
+            let matches = JSON.parse(localStorage.getItem(MATCHES_KEY) || '[]');
+            const match = matches.find(m => m.id === matchId && m.school === currentSchool);
+            if (!match || !confirm(`Remove ${match.home} vs ${match.away} from the student site? Any pending stakes will be refunded.`)) return;
+            const users = JSON.parse(localStorage.getItem('xenix_users') || '[]');
+            const bets = JSON.parse(localStorage.getItem('xenix_bets') || '[]');
+            bets.forEach(bet => {
+                if (bet.matchId !== matchId || bet.status !== 'pending') return;
+                const user = users.find(item => item.username.toLowerCase() === bet.user.toLowerCase());
+                if (user) user.coins = (Number(user.coins) || 0) + Number(bet.stake || 0);
+                bet.status = 'void';
+                bet.returnedCoins = Number(bet.stake) || 0;
+                bet.settledAt = new Date().toISOString();
+            });
+            matches = matches.filter(item => !(item.id === matchId && item.school === currentSchool));
+            localStorage.setItem('xenix_users', JSON.stringify(users));
+            localStorage.setItem('xenix_bets', JSON.stringify(bets));
+            localStorage.setItem(MATCHES_KEY, JSON.stringify(matches));
+            renderSchoolMatches();
+        }
+
+        function renderSchoolMatches() {
+            const container = document.getElementById('school-matches-list');
+            const schoolMatches = JSON.parse(localStorage.getItem(MATCHES_KEY) || '[]').filter(match => match.school === currentSchool);
+
+            if (schoolMatches.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400">No active matches published for ${currentSchool} yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = schoolMatches.map(m => `
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                    <div>
+                        <p class="font-bold text-slate-200">${sanitizeInput(m.home)} vs ${sanitizeInput(m.away)}</p>
+                        <p class="text-[10px] text-slate-400 mt-1">${m.kickoffAt ? `Kick-off: ${new Date(m.kickoffAt).toLocaleString()}` : 'No kick-off time set'} · ${sanitizeInput(m.status || 'scheduled')}</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Odds: 1 (${Number(m.odds['1'])}) | X (${Number(m.odds['X'])}) | 2 (${Number(m.odds['2'])})</p>
+                    </div>
+                    <div class="flex gap-2">
+                        ${m.status === 'scheduled' ? `<select id="result-${sanitizeInput(m.id)}" aria-label="Match result" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[10px]"><option value="">Settle…</option><option value="1">Home win</option><option value="X">Draw</option><option value="2">Away win</option><option value="void">Void / refund</option></select><button onclick="settleMatch('${sanitizeInput(m.id)}')" class="bg-emerald-900 hover:bg-emerald-800 text-emerald-100 px-2 py-1.5 rounded-lg text-[10px] font-bold">Settle</button>` : ''}
+                        <button type="button" onclick="deleteMatch('${sanitizeInput(m.id)}')" aria-label="Remove ${sanitizeInput(m.home)} versus ${sanitizeInput(m.away)} fixture" title="Remove this fixture; pending stakes will be refunded" class="bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 px-3 py-1.5 rounded-lg text-[10px] font-bold transition"><i class="fas fa-trash-alt mr-1" aria-hidden="true"></i>Remove fixture</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function settleMatch(matchId) {
+            const matches = JSON.parse(localStorage.getItem(MATCHES_KEY) || '[]');
+            const match = matches.find(item => item.id === matchId && item.school === currentSchool);
+            const result = document.getElementById(`result-${matchId}`)?.value;
+            if (!match || match.status !== 'scheduled' || !['1', 'X', '2', 'void'].includes(result)) {
+                alert('Choose a valid result for a scheduled match.');
+                return;
+            }
+            if (result !== 'void' && match.kickoffAt && new Date(match.kickoffAt) > new Date()) {
+                alert('A match can only be settled after its kick-off time.');
+                return;
+            }
+
+            const bets = JSON.parse(localStorage.getItem('xenix_bets') || '[]');
+            const users = JSON.parse(localStorage.getItem('xenix_users') || '[]');
+            bets.forEach(bet => {
+                if (bet.matchId !== matchId || bet.status !== 'pending') return;
+                const user = users.find(item => item.username.toLowerCase() === bet.user.toLowerCase());
+                if (!user) return;
+                if (result === 'void' || bet.pick === result) {
+                    const returnedCoins = result === 'void' ? Number(bet.stake) : Math.round(Number(bet.stake) * Number(bet.odds) * 100) / 100;
+                    user.coins = (Number(user.coins) || 0) + returnedCoins;
+                    if (result !== 'void') user.points = (Number(user.points) || 0) + returnedCoins;
+                    bet.status = result === 'void' ? 'void' : 'won';
+                    bet.returnedCoins = returnedCoins;
+                } else {
+                    bet.status = 'lost';
+                    bet.returnedCoins = 0;
+                }
+                bet.settledAt = new Date().toISOString();
+            });
+            match.status = 'settled';
+            match.result = result;
+            localStorage.setItem('xenix_users', JSON.stringify(users));
+            localStorage.setItem('xenix_bets', JSON.stringify(bets));
+            localStorage.setItem(MATCHES_KEY, JSON.stringify(matches));
+            renderSchoolMatches();
+        }
+    </script>
+</body>
+</html>
